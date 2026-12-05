@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <link rel="icon" type="image/png" href="logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كل يوم حكاية ومعنى</title>
+<title>كل يوم حكاية ومعنى - موقع الأطفال</title>
 <style>
 :root{--g:#2f8f6b;--y:#ffd36b;--bg:#fff8e8;--ink:#2b2b2b}
 *{box-sizing:border-box}
@@ -28,47 +28,48 @@ main{max-width:860px;margin:0 auto;padding:20px}
 .lesson{background:var(--y);border-radius:18px;padding:14px 20px}
 .dots{text-align:center;color:#999}
 footer{text-align:center;color:#666;font-size:16px;padding:30px}
-.src{font-size:18px;color:#555;background:#fff;padding:12px 18px;border-radius:14px}
+.listen{font:inherit;font-size:20px;background:var(--y);border:0;border-radius:26px;padding:6px 20px;cursor:pointer;margin:0 0 8px;display:inline-flex;gap:8px;align-items:center}.listen svg{width:22px;height:22px}.src{font-size:18px;color:#555;background:#fff;padding:12px 18px;border-radius:14px}
 </style></head><body>
 <header><a href="#/" style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" style="width:44px;height:44px;border-radius:50%">كل يوم حكاية ومعنى</a>
-<div class="lvl" id="lvl"><button data-l="a">صغير (٤-٦)</button><button data-l="b">كبير (٧-١٠)</button></div></header>
+<div class="lvl" id="lvl"><button data-l="a">صَغِير (٤-٦)</button><button data-l="b">كَبِير (٧-١٠)</button></div></header>
 <main id="app"></main>
-<footer>بلا إعلانات · بلا تسجيل · بلا جمع بيانات · <a href="#/parents">لأولياء الأمور</a><br>نسخة تجريبية للمراجعة، لم تُنشر</footer>
+<footer>مِنْ غَيْرْ إِعْلَانَاتْ · مِنْ غَيْرْ تَسْجِيلْ · مِنْ غَيْرْ جَمْعْ بَيَانَاتْ · <a href="#/parents">لِأَوْلِيَاءْ الأُمُورْ</a><br>نُسْخَة تَجْرِيبِيَّة لِلْمُرَاجَعَة، لِسَّه مَا اِتْنَشَرِتْشْ</footer>
 <script src="data.js"></script>
 <script>
-const P=new URLSearchParams(location.search);let level=P.get('l')||localStorage.getItem('lvl')||'a';
+const P=new URLSearchParams(location.search);let AU=null;function stop(){if(AU){AU.pause();AU=null}}function play(u){stop();AU=new Audio(u);AU.play().catch(()=>{})}
+let level=P.get('l')||localStorage.getItem('lvl')||'a';
 const $=s=>document.querySelector(s),app=$('#app');
 function setLvl(l){level=l;localStorage.setItem('lvl',l);document.querySelectorAll('#lvl button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));route()}
 document.querySelectorAll('#lvl button').forEach(b=>b.onclick=()=>setLvl(b.dataset.l));
 function home(){
  const card=(i,x)=>`<a class="card" href="#/${i}"><img src="${x.img}.jpg" alt=""><h3>${x.title}</h3></a>`;
- app.innerHTML=`<h1>أهلاً يا صديقي</h1><p>اختر حكاية واقرأها، ثم جرّب سؤالاً صغيراً.</p>
- <div class="sec">قصص الأنبياء</div><div class="grid">${STORIES.filter(s=>s.type=='nabi').map(s=>card(s.id,s)).join('')}</div>
- <div class="sec">القيم والمبادئ</div><div class="grid">${STORIES.filter(s=>s.type=='value').map(s=>card(s.id,s)).join('')}</div>`}
+ app.innerHTML=`<h1>أَهْلًا يَا صَاحْبِي</h1><p>اِخْتَارْ حَكَايَة وَاقْرَاهَا أَوْ اِسْمَعْهَا، وَبَعْدِينْ جَرَّبْ سُؤَالْ صُغَيَّرْ.</p>
+ <div class="sec">قِصَصْ الأَنْبِيَا</div><div class="grid">${STORIES.filter(s=>s.type=='nabi').map(s=>card(s.id,s)).join('')}</div>
+ <div class="sec">القِيَمْ وَالمَبَادِئْ</div><div class="grid">${STORIES.filter(s=>s.type=='value').map(s=>card(s.id,s)).join('')}</div>`}
 function story(id){
  const s=STORIES.find(x=>x.id==id);if(!s)return home();
  const sc=s.scenes[level];let i=+(P.get('i')||sessionStorage.getItem('i_'+id+level)||0);
  function draw(){
   const done=i>=sc.length;sessionStorage.setItem('i_'+id+level,i);
   if(!done){const x=sc[i];
-   app.innerHTML=`<h2>${s.title}</h2><div class="scene"><img src="${s.img}.jpg" alt="">
-   ${x.v?`<p class="verse">${x.v}<small>${x.ref}</small></p>`:''}<p>${x.t}</p></div>
+   app.innerHTML=`<h2>${s.title}</h2><button class="listen" id="ls"><svg viewBox="0 0 24 24" fill="#333"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg> اِسْمَعْ</button><div class="scene"><img src="${s.img}.jpg" alt="">
+   <p>${x.t}</p>${x.v?`<p class="verse">${x.v}<small>${x.ref}</small></p>`:''}</div>
    <div class="dots">${i+1} / ${sc.length}</div>
-   <div class="nav"><button ${i?'':'disabled'} id="p">السابق</button><button id="n">التالي</button></div>`;
-   $('#p').onclick=()=>{i--;draw()};$('#n').onclick=()=>{i++;draw()};
+   <div class="nav"><button ${i?'':'disabled'} id="p">اِرْجَعْ</button><button id="n">كَمِّلْ</button></div>`;
+   $('#p').onclick=()=>{stop();i--;draw()};$('#n').onclick=()=>{stop();i++;draw()};$('#ls').onclick=()=>play(`${id}_${level}_${i+1}.mp3`);
   }else{
-   app.innerHTML=`<h2>${s.title}</h2><div class="lesson"><b>إيه اللي اتعلمناه؟</b><br>${s.lesson}</div>
+   app.innerHTML=`<h2>${s.title}</h2><button class="listen" id="ls"><svg viewBox="0 0 24 24" fill="#333"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg> اِسْمَعْ</button><div class="lesson"><b>إِحْنَا اِتْعَلِّمْنَا إِيهْ؟</b><br>${s.lesson}</div>
    <h3>${s.q.q}</h3>${s.q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}
-   <p id="fb"></p><div class="nav"><button id="p">رجوع</button><a class="btn" href="#/">الرئيسية</a></div>`;
-   $('#p').onclick=()=>{i=sc.length-1;draw()};
-   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k==s.q.a;b.classList.add(ok?'right':'wrong');$('#fb').textContent=ok?'أحسنت!':'حاول مرة تانية'});
+   <p id="fb"></p><div class="nav"><button id="p">اِرْجَعْ</button><a class="btn" href="#/">الرَّئِيسِيَّة</a></div>`;
+   $('#p').onclick=()=>{stop();i=sc.length-1;draw()};$('#ls').onclick=()=>play(`${id}_${level}_end.mp3`);
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k==s.q.a;b.classList.add(ok?'right':'wrong');$('#fb').textContent=ok?'برافو عَلَيك!':'جَرَّبْ تَانِي'});
   }}
  draw()}
-function parents(){app.innerHTML=`<h1>لأولياء الأمور</h1>
-<p>موقع تعليمي مجاني للأطفال من ٤ إلى ١٠ سنوات، بلا إعلانات ولا اشتراكات ولا حسابات ولا تتبع، ولا يجمع أي بيانات عن الأطفال. اختيار المستوى يُحفظ على جهاز الطفل فقط.</p>
-<h3>منهجنا</h3><ul><li>القصص من القرآن الكريم والصحيح من السنة فقط.</li><li>الآيات والأحاديث منسوخة حرفياً من مصادرها.</li><li>لا تُرسم وجوه الأنبياء ولا الصحابة.</li><li>كل قصة تراجع قبل النشر.</li></ul>
-<h3>المصادر</h3><div class="src">${STORIES.map(s=>`<b>${s.title}:</b> ${s.src}`).join('<br>')}</div>`}
+function parents(){app.innerHTML=`<h1>لِأَوْلِيَاءْ الأُمُورْ</h1>
+<p>مَوْقِعْ تَعْلِيمِي مَجَّانِي لِلْأَطْفَالْ مِنْ ٤ لِحَدّ ١٠ سِنِينْ، مِنْ غَيْرْ إِعْلَانَاتْ وَلَا اِشْتِرَاكَاتْ وَلَا حِسَابَاتْ وَلَا تَتَبُّعْ، وَمَا بِيْجْمَعْشْ أَيّ بَيَانَاتْ عَنْ الأَطْفَالْ. اِخْتِيَارْ المُسْتَوَى بِيِتْحِفِظْ عَلَى جِهَازْ الطِّفْلْ بَسّ.</p>
+<h3>مَنْهَجْنَا</h3><ul><li>القِصَصْ مِنْ القُرْآنْ الكَرِيمْ وَالصَّحِيحْ مِنْ السُّنَّة بَسّ.</li><li>الآيَاتْ وَالأَحَادِيثْ مَنْقُولَة حَرْفِيًّا مِنْ مَصَادِرْهَا.</li><li>مَفِيشْ وِشُوشْ لِلْأَنْبِيَا وَلَا لِلصَّحَابَة فِي الرُّسُومَاتْ.</li><li>كُلّ قِصَّة بِتِتْرَاجِعْ قَبْلْ مَا تِتْنِشِرْ.</li></ul>
+<h3>المَصَادِرْ</h3><div class="src">${STORIES.map(s=>`<b>${s.title}:</b> ${s.src}`).join('<br>')}</div>`}
 function route(){const h=location.hash.replace('#/','');window.scrollTo(0,0);
  if(!h)home();else if(h=='parents')parents();else story(h)}
-addEventListener('hashchange',route);setLvl(level);
+addEventListener('hashchange',()=>{stop();route()});setLvl(level);
 </script></body></html>
