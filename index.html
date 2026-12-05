@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل يوم حكاية ومعنى</title>
+<style>
+:root{--g:#2f8f6b;--y:#ffd36b;--bg:#fff8e8;--ink:#2b2b2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:22px;line-height:1.9}
+header{background:var(--g);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:28px}
+.lvl button{font:inherit;font-size:18px;border:0;border-radius:20px;padding:6px 16px;margin:0 3px;background:#fff;color:var(--g);cursor:pointer}
+.lvl button.on{background:var(--y);color:#333;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border-radius:22px;box-shadow:0 3px 10px #0002;padding:18px;text-align:center;text-decoration:none;color:inherit;display:block;cursor:pointer;border:0;font:inherit}
+.card img{width:100%;border-radius:14px}
+.card h3{margin:8px 0 0}
+.sec{font-size:26px;margin:28px 0 10px;color:var(--g)}
+.scene img{width:100%;border-radius:22px;box-shadow:0 3px 10px #0003}
+.scene p{background:#fff;border-radius:18px;padding:16px 20px;font-size:26px;margin:14px 0}
+.verse{background:#eaf7f0;border-right:6px solid var(--g);font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:30px;line-height:2.2}
+.verse small{display:block;font-size:17px;color:#555}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:10px 0}
+.nav button,.btn{font:inherit;font-size:22px;background:var(--g);color:#fff;border:0;border-radius:30px;padding:10px 28px;cursor:pointer;text-decoration:none}
+.nav button:disabled{opacity:.3}
+.opt{display:block;width:100%;margin:8px 0;background:#fff;border:3px solid var(--y);border-radius:18px;padding:10px;font:inherit;cursor:pointer}
+.opt.right{background:#c9f0d8;border-color:var(--g)}.opt.wrong{background:#fde0e0;border-color:#d66}
+.lesson{background:var(--y);border-radius:18px;padding:14px 20px}
+.dots{text-align:center;color:#999}
+footer{text-align:center;color:#666;font-size:16px;padding:30px}
+.src{font-size:18px;color:#555;background:#fff;padding:12px 18px;border-radius:14px}
+</style></head><body>
+<header><a href="#/" style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" style="width:44px;height:44px;border-radius:50%">كل يوم حكاية ومعنى</a>
+<div class="lvl" id="lvl"><button data-l="a">صغير (٤-٦)</button><button data-l="b">كبير (٧-١٠)</button></div></header>
+<main id="app"></main>
+<footer>بلا إعلانات · بلا تسجيل · بلا جمع بيانات · <a href="#/parents">لأولياء الأمور</a><br>نسخة تجريبية للمراجعة، لم تُنشر</footer>
+<script src="data.js"></script>
+<script>
+const P=new URLSearchParams(location.search);let level=P.get('l')||localStorage.getItem('lvl')||'a';
+const $=s=>document.querySelector(s),app=$('#app');
+function setLvl(l){level=l;localStorage.setItem('lvl',l);document.querySelectorAll('#lvl button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));route()}
+document.querySelectorAll('#lvl button').forEach(b=>b.onclick=()=>setLvl(b.dataset.l));
+function home(){
+ const card=(i,x)=>`<a class="card" href="#/${i}"><img src="${x.img}.jpg" alt=""><h3>${x.title}</h3></a>`;
+ app.innerHTML=`<h1>أهلاً يا صديقي</h1><p>اختر حكاية واقرأها، ثم جرّب سؤالاً صغيراً.</p>
+ <div class="sec">قصص الأنبياء</div><div class="grid">${STORIES.filter(s=>s.type=='nabi').map(s=>card(s.id,s)).join('')}</div>
+ <div class="sec">القيم والمبادئ</div><div class="grid">${STORIES.filter(s=>s.type=='value').map(s=>card(s.id,s)).join('')}</div>`}
+function story(id){
+ const s=STORIES.find(x=>x.id==id);if(!s)return home();
+ const sc=s.scenes[level];let i=+(P.get('i')||sessionStorage.getItem('i_'+id+level)||0);
+ function draw(){
+  const done=i>=sc.length;sessionStorage.setItem('i_'+id+level,i);
+  if(!done){const x=sc[i];
+   app.innerHTML=`<h2>${s.title}</h2><div class="scene"><img src="${s.img}.jpg" alt="">
+   ${x.v?`<p class="verse">${x.v}<small>${x.ref}</small></p>`:''}<p>${x.t}</p></div>
+   <div class="dots">${i+1} / ${sc.length}</div>
+   <div class="nav"><button ${i?'':'disabled'} id="p">السابق</button><button id="n">التالي</button></div>`;
+   $('#p').onclick=()=>{i--;draw()};$('#n').onclick=()=>{i++;draw()};
+  }else{
+   app.innerHTML=`<h2>${s.title}</h2><div class="lesson"><b>إيه اللي اتعلمناه؟</b><br>${s.lesson}</div>
+   <h3>${s.q.q}</h3>${s.q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}
+   <p id="fb"></p><div class="nav"><button id="p">رجوع</button><a class="btn" href="#/">الرئيسية</a></div>`;
+   $('#p').onclick=()=>{i=sc.length-1;draw()};
+   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k==s.q.a;b.classList.add(ok?'right':'wrong');$('#fb').textContent=ok?'أحسنت!':'حاول مرة تانية'});
+  }}
+ draw()}
+function parents(){app.innerHTML=`<h1>لأولياء الأمور</h1>
+<p>موقع تعليمي مجاني للأطفال من ٤ إلى ١٠ سنوات، بلا إعلانات ولا اشتراكات ولا حسابات ولا تتبع، ولا يجمع أي بيانات عن الأطفال. اختيار المستوى يُحفظ على جهاز الطفل فقط.</p>
+<h3>منهجنا</h3><ul><li>القصص من القرآن الكريم والصحيح من السنة فقط.</li><li>الآيات والأحاديث منسوخة حرفياً من مصادرها.</li><li>لا تُرسم وجوه الأنبياء ولا الصحابة.</li><li>كل قصة تراجع قبل النشر.</li></ul>
+<h3>المصادر</h3><div class="src">${STORIES.map(s=>`<b>${s.title}:</b> ${s.src}`).join('<br>')}</div>`}
+function route(){const h=location.hash.replace('#/','');window.scrollTo(0,0);
+ if(!h)home();else if(h=='parents')parents();else story(h)}
+addEventListener('hashchange',route);setLvl(level);
+</script></body></html>
