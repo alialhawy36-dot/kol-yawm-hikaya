@@ -1,0 +1,25 @@
+MUSA (third zip). The structure is the same as Nuh and Yusuf.
+
+Zip contents: musa.jpg (1000x750, landscape 4:3), the 12 mp3 clips and the 12 txt files with the exact narrated text.
+
+Durations in seconds:
+- Level a: musa_a_1 5.7, musa_a_2 5.1, musa_a_3 9.0, musa_a_4 13.2, musa_a_5 7.1, musa_a_end 11.4. Total 51.5.
+- Level b: musa_b_1 6.8, musa_b_2 24.5, musa_b_3 8.5, musa_b_4 11.6, musa_b_5 7.2, musa_b_end 15.0. Total 73.6.
+- Level a fits a Short as is. Level b is over 60 s.
+- musa_b_2 (24.5 s) and musa_b_4 (11.6 s) lead into verses 28:7 and 20:46. In level a, musa_a_4 (13.2 s) carries 20:46.
+
+On-screen text, exactly as on the site:
+- Title: سَيِّدُنَا مُوسَى عَلَيْهِ السَّلَامُ
+- Lesson: رَبِّنَا مَعَانَا بِيْسْمَعْ وَبِيْشُوفْ، وَهُوَ بِيْحْفَظْ عِبَادُه.
+- Quiz question: رَبِّنَا قَالْ إِيهْ لِمُوسَى وَهَارُونْ لَمَّا خَافُوا؟
+- Correct answer: أَنَا مَعَاكُمْ، بَسْمَعْ وَبَشُوفْ
+- The other two options, which are wrong: اِرْجَعُوا and اِمْشُوا لِوَحْدِكُمْ.
+
+Live link: https://alialhawy36-dot.github.io/kol-yawm-hikaya/#/musa
+
+Faces:
+- Moses is not drawn as a character. The picture is a woven basket floating on the Nile among reeds and lotus flowers, with a felucca sail and a sunrise.
+- A temple with two large carved statues stands on the far shore. These are decorative Egyptian temple carvings at a small scale. They are not a revered figure. If you want to avoid any carved faces in the video, crop to the left two-thirds of the picture or zoom on the basket.
+- A few tiny specks of people stand far away, with no faces. No prophet or other revered figure is shown. I looked at the image directly.
+
+General point for all three: the pictures show no face of any prophet or companion, as Ali decided. The pictures are 4:3 landscape, so a vertical Short needs a crop or a blurred-background fill, and the vertical crop of the central area works for all three.

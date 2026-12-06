@@ -1,0 +1,23 @@
+YUSUF (second zip). The structure is the same as Nuh: one illustration per story, two levels, lesson and quiz question read together in one end clip per level.
+
+Zip contents: yusuf.jpg (1000x750, landscape 4:3), the 12 mp3 clips and the 12 txt files with the exact narrated text.
+
+Durations in seconds:
+- Level a: yusuf_a_1 7.7, yusuf_a_2 5.0, yusuf_a_3 6.0, yusuf_a_4 6.6, yusuf_a_5 7.3, yusuf_a_end 12.0. Total 44.6.
+- Level b: yusuf_b_1 22.2, yusuf_b_2 7.1, yusuf_b_3 6.1, yusuf_b_4 8.1, yusuf_b_5 16.4, yusuf_b_end 10.7. Total 70.6.
+- Level a fits a Short as is. Level b is over 60 s.
+- yusuf_b_1 (22.2 s) and yusuf_b_5 (16.4 s) are the verse screens. Each is an Egyptian lead sentence followed by the Quran verse, for 12:4 and 12:92.
+
+On-screen text, exactly as on the site:
+- Title: سَيِّدُنَا يُوسُفُ عَلَيْهِ السَّلَامُ
+- Lesson: الصَّبْرْ وَالعَفْو، وَبَعْدْ كُلّ ضِيقْ فَرَجْ.
+- Quiz question: يُوسُفْ عَمَلْ إِيهْ لَمَّا قَابِلْ إِخْوَاتُه؟
+- Correct answer: سَامْحُهُمْ
+- The other two options, which are wrong: زِعِلْ مِنْهُمْ and مِشِي وَسَابْهُمْ.
+
+Live link: https://alialhawy36-dot.github.io/kol-yawm-hikaya/#/yusuf
+
+Faces:
+- Yusuf is not drawn as a character. The picture is a village at dusk with palms, a well, the sun, the moon and eleven stars, which matches his dream.
+- One tiny figure in a blue robe walks away from the camera beside a camel in the distance. It is seen from behind and so small it has no face. Nobody is identified as a prophet.
+- No other revered figure is shown. I looked at the image directly.

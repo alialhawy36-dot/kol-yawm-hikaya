@@ -1,0 +1,27 @@
+NUH (first of three zips; Yusuf and Musa follow in separate messages)
+
+How the site is built, which decides how you frame it:
+- There is ONE illustration per story, not one per screen. Every screen of a story shows the same picture, and only the text and the audio change. The file is noah.jpg, 1000x750, landscape (4:3).
+- Each story has two levels, a (ages 4-6, 5 screens) and b (ages 7-10, 5 screens). Each level has its own text and audio. The screen file names are nuh_a_1 to nuh_a_5 and nuh_b_1 to nuh_b_5.
+- The lesson and the quiz question are NOT separate clips. They are read together in one clip per level, nuh_a_end and nuh_b_end. It reads «إِحْنَا اِتْعَلِّمْنَا إِيهْ؟», then the lesson, then the question. The answer is not narrated. Only the quiz options show on the site screen.
+- The zip has noah.jpg, the 12 mp3 clips and the 12 txt files. Each txt is the exact narrated text with the same name as its clip.
+
+Durations in seconds:
+- Level a: nuh_a_1 9.8, nuh_a_2 9.0, nuh_a_3 9.0, nuh_a_4 9.3, nuh_a_5 7.3, nuh_a_end 14.2. Total 58.6.
+- Level b: nuh_b_1 8.2, nuh_b_2 17.6, nuh_b_3 11.1, nuh_b_4 6.6, nuh_b_5 25.9, nuh_b_end 14.8. Total 84.2.
+- Level a fits a Short as is, at 58.6 s. Level b is over 60 s.
+
+On-screen text, exactly as on the site:
+- Title: سَيِّدُنَا نُوحٌ عَلَيْهِ السَّلَامُ
+- Lesson: الصَّبْرْ وَالثِّقَة فِي رَبِّنَا، وَرَبِّنَا بِيْنْصُرْ المُؤْمِنِينْ.
+- Quiz question: نُوحْ عَمَلْ إِيهْ لَمَّا رَبِّنَا قَالْ لُه: اِعْمِلْ سَفِينَة؟
+- Correct answer: عَمَلْ السَّفِينَة وَهُوَ وَاثِقْ فِي رَبُّه
+- The other two options, which are wrong: نَامْ and هِرِبْ.
+
+Live link: https://alialhawy36-dot.github.io/kol-yawm-hikaya/#/nuh. It opens the story. The level buttons are at the top of the page, and the site remembers the level on the phone.
+
+Faces:
+- No prophet is drawn in this picture at all. There is no Nuh figure.
+- The ark, the animal pairs (elephants, giraffes, parrots, bears, penguins, deer, doves), the water and the mountain are drawn. I looked at the image directly.
+- There are three tiny people far away on the right shore. They are specks, with no face and no detail.
+- No other revered figure is shown.
